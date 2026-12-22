@@ -54,7 +54,7 @@ window.RESTAURANT = {
       { src: 'bilder/brot.webp', alt: 'Freshly baked flatbread' }
     ],
     rooms: [
-      { src: 'bilder/raum-boegen.webp', alt: 'Dining room with yellow walls, white arches and dark wooden beams', w: 1086, h: 1448 },
+      { src: 'bilder/raum-saal.webp', alt: 'Dining room with dark wooden beams, yellow lamps and tables by the garden windows', w: 1086, h: 1448 },
       { src: 'bilder/raum-tisch.webp', alt: 'Laid table by the garden windows with the restaurant’s napkin holder', w: 1086, h: 1448 }
     ]
   },
