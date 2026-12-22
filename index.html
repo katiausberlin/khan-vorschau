@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khan · Indian &amp; European Restaurant · Çatalköy</title>
+<meta name="description" content="Khan in Çatalköy: Indian curries and European classics. Open every day from 11am till late. See the menu, order and book a table.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f9e755">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/grundlage.css">
+<link rel="stylesheet" href="assets/design.css">
+</head>
+<body>
+<a class="skip" href="#menu" data-i18n="skip">Skip to the menu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3M17 3c-2 2-3 4.500-3 8h3m0-8v18"/></symbol>
+  <symbol id="dome" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0Z"/><path d="M2.500 18h19M12 7V4.500"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11Z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 0 1-11.600 7.100L4 20l1.400-4.200A8 8 0 1 1 20 11.500Z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.800-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100L3.200 9.400l6.100-.800L12 3Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span data-name>Khan</span><small data-kind></small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#menu" data-i18n="nav.menu">Menu &amp; order</a>
+      <a href="#roast" data-i18n="nav.roast">Sunday Roast</a>
+      <a href="#visit" data-i18n="nav.visit">Find us</a>
+      <a href="#book" data-i18n="nav.book">Book a table</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button><button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <button class="order" type="button" data-open-cart><svg class="i" aria-hidden="true"><use href="#bag"/></svg><span data-i18n="order">Order</span><b data-count>0</b></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="over"><span data-kind></span> <span class="place" data-place></span></p>
+      <h1 data-i18n="hero.h1">Fire, spice and a table <em>in the garden.</em></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="cta">
+        <a class="btn" href="#menu"><span data-i18n="cta.order">Order online</span> <span class="arr"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <a class="btn ghost" href="#book" data-i18n="nav.book">Book a table</a>
+      </div>
+      <ul class="facts">
+        <li><span class="dot" data-status-dot aria-hidden="true"></span><span data-status></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><a data-rating target="_blank" rel="noopener"></a></li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="plate"><img data-img="hero" alt="" width="1100" height="1100"></div>
+      <a class="week" href="#roast">
+        <b data-i18n="roast.every">Every Sunday</b>
+        <span>Sunday Roast<small data-roast-line></small></span>
+        <strong data-roast-price></strong>
+      </a>
+    </div>
+  </div>
+  <div class="ways">
+    <ul class="wrap quad">
+      <li><svg class="i" aria-hidden="true"><use href="#clock"/></svg><div><h3 data-i18n="f1.t"></h3><p data-i18n="f1.d"></p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#fork"/></svg><div><h3 data-i18n="f2.t"></h3><p data-i18n="f2.d"></p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#dome"/></svg><div><h3>Sunday Roast</h3><p data-i18n="f3.d"></p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#award"/></svg><div><h3 data-i18n="f4.t"></h3><p data-i18n="f4.d"></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <p class="over" data-i18n="about.over">About Khan</p>
+      <h2 data-i18n="about.h2">A passion <em>to serve.</em></h2>
+      <div class="about-text" data-about></div>
+      <ul class="plates" data-plates></ul>
+    </div>
+    <div class="rooms" data-rooms></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="side">
+      <div class="head">
+        <p class="over" data-i18n="menu.over">Menu &amp; online order</p>
+        <h2 data-i18n="menu.h2">Pick your dishes, <em>send the order.</em></h2>
+        <p data-i18n="menu.p"></p>
+        <p class="when"><svg class="i" aria-hidden="true"><use href="#clock"/></svg><span data-i18n="order.hours"></span></p>
+      </div>
+      <nav class="cats" aria-label="Menu categories" data-cats></nav>
+    </div>
+    <div class="rows" data-menu></div>
+  </div>
+</section>
+
+<section class="roast" id="roast">
+  <div class="wrap grid">
+    <div>
+      <p class="over" data-roast-over></p>
+      <h2 data-i18n="roast.h2">Sunday Roast, <em>two courses.</em></h2>
+      <p class="sub" data-i18n="roast.p"></p>
+      <div class="burst"><strong data-roast-price></strong><span data-i18n="roast.two">Two courses</span></div>
+      <a class="btn" href="#book" data-book-sunday><span data-i18n="roast.cta">Book for Sunday</span> <span class="arr"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    </div>
+    <div class="card" data-roast></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap grid">
+    <div>
+      <p class="over" data-i18n="nav.visit">Find us</p>
+      <h2 data-headline></h2>
+      <p class="addr"><span data-addr></span><small data-region></small></p>
+      <ul class="hours">
+        <li class="today"><span data-i18n="hours.daily">Every day</span><span data-i18n="hours.value">11:00 – late</span></li>
+        <li><span data-i18n="hours.meals">Lunch and dinner</span><span data-i18n="hours.days">7 days a week</span></li>
+      </ul>
+      <div class="links">
+        <a class="btn" data-maps target="_blank" rel="noopener"><span data-i18n="directions">Get directions</span> <span class="arr"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span></a>
+        <a class="btn ghost" data-tel><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone></span></a>
+      </div>
+      <div class="map"><iframe data-map title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <form class="book" id="book" novalidate>
+      <p class="over" data-i18n="book.over">Reservations</p>
+      <h3 data-i18n="book.h3">Book a table on WhatsApp</h3>
+      <div class="fields">
+        <div class="fld"><label for="bdate" data-i18n="date">Date</label><input id="bdate" type="date" required></div>
+        <div class="fld"><label for="btime" data-i18n="time">Time</label><select id="btime"></select></div>
+        <div class="fld"><span class="lbl" id="gl" data-i18n="guests">Guests</span><div class="stepper" role="group" aria-labelledby="gl"><button type="button" data-step="-1" aria-label="−">−</button><output id="bguests">2</output><button type="button" data-step="1" aria-label="+">+</button></div></div>
+        <div class="fld"><label for="bname" data-i18n="name">Your name</label><input id="bname" type="text" autocomplete="name" required><p class="err" id="bname-err" role="alert" hidden></p></div>
+        <div class="fld full"><label for="bnote" data-i18n="note">Note (optional)</label><input id="bnote" type="text"></div>
+      </div>
+      <div class="ticket">
+        <h3 data-i18n="ticket.h">Your table</h3>
+        <dl><dt data-i18n="date">Date</dt><dd data-t="date">—</dd><dt data-i18n="when">When</dt><dd data-t="time">—</dd><dt data-i18n="guests">Guests</dt><dd data-t="guests">2</dd><dt data-i18n="name">Your name</dt><dd data-t="name">—</dd></dl>
+        <button class="btn wa" type="submit"><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span data-i18n="send">Send on WhatsApp</span></button>
+        <p class="hint" data-i18n="book.hint">We confirm your table in the chat.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div><a class="logo" href="#top" data-name>Khan</a><p class="fline"><span data-kind></span><br><span data-addr-full></span></p></div>
+      <div><h4 data-i18n="foot.order">Order &amp; bookings</h4><p><a data-tel><span data-phone></span></a><br><a href="#book" data-i18n="nav.book">Book a table</a></p></div>
+      <div><h4 data-i18n="foot.follow">Follow us</h4><p><a data-facebook target="_blank" rel="noopener">Facebook</a><br><a data-rating-link target="_blank" rel="noopener" data-i18n="foot.reviews">Google reviews</a></p></div>
+    </div>
+    <p class="draft" data-preview hidden>Vorschau · noch nicht veröffentlicht</p>
+  </div>
+</footer>
+
+<button class="obar" type="button" data-open-cart data-obar><span><span data-i18n="obar">View order</span> · <span data-count>0</span></span><span data-sum></span></button>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="cart" aria-labelledby="cart-h">
+  <form method="dialog" class="sheet-in" novalidate>
+    <header class="sheet-h"><h2 id="cart-h" data-i18n="cart.h">Your order</h2><button class="x" type="button" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></header>
+    <div class="sheet-b">
+      <p class="empty" data-cart-empty data-i18n="cart.empty" hidden>Your order is empty.</p>
+      <ul class="lines" data-lines></ul>
+      <div data-cart-form>
+        <div class="total"><span data-i18n="total">Total</span><strong data-sum></strong></div>
+        <fieldset class="types"><legend data-i18n="type.q">How would you like it?</legend><div class="seg" data-types></div></fieldset>
+        <div class="fields">
+          <div class="fld full" data-addr-fld hidden><label for="oaddr" data-i18n="addr">Delivery address</label><input id="oaddr" type="text" autocomplete="street-address"><p class="err" id="oaddr-err" role="alert" hidden></p></div>
+          <div class="fld full"><label for="otime" data-i18n="time">Time</label><select id="otime"></select></div>
+          <div class="fld full"><label for="oname" data-i18n="name">Your name</label><input id="oname" type="text" autocomplete="name"><p class="err" id="oname-err" role="alert" hidden></p></div>
+          <div class="fld full"><label for="onote" data-i18n="onote">Note for the kitchen (optional)</label><input id="onote" type="text"></div>
+        </div>
+        <p class="closed" data-closed hidden></p>
+      </div>
+    </div>
+    <footer class="sheet-f" data-cart-foot>
+      <button class="btn wa" type="button" data-send-order><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span data-i18n="send.order">Send order on WhatsApp</span></button>
+      <button class="clear" type="button" data-clear data-i18n="clear">Clear order</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="pop" id="spice" aria-labelledby="spice-h">
+  <form method="dialog">
+    <p class="over" data-spice-name></p>
+    <h2 id="spice-h" data-i18n="spice.q">How spicy?</h2>
+    <div class="levels" data-levels></div>
+    <button class="clear" type="button" data-close data-i18n="cancel">Cancel</button>
+  </form>
+</dialog>
+
+<dialog class="pop wide" id="msg" aria-labelledby="msg-h">
+  <form method="dialog">
+    <p class="over">Vorschau</p>
+    <h2 id="msg-h">Diese Nachricht bekäme das Restaurant</h2>
+    <p class="sub">Die WhatsApp-Nummer ist noch nicht eingetragen, deshalb wird nichts verschickt.</p>
+    <pre data-msg></pre>
+    <button class="btn ghost" type="button" data-close>Schließen</button>
+  </form>
+</dialog>
+
+<script src="daten/restaurant.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

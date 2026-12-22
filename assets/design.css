@@ -1,0 +1,58 @@
+/* Design „Sonnengelb“ — das Logo als Seite: gelber Grund, rotes Band, kräftige Serifen */
+:root{
+  --bg:#fffdf5; --alt:#fdf6c6; --text:#1f1611; --muted:#584a3d;
+  --brand:#f9e755; --red:#b01f24; --red-deep:#8a151a;
+  --head:rgba(249,231,85,.95); --paper:#f9e755;
+  --serif:"Bitter",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --hw:800;
+  --foot-bg:#a51c21; --foot-ink:#ffe7e0; --foot-strong:#ffffff; --foot-kick:#f9e755; --foot-line:rgba(255,255,255,.28);
+}
+h1,h2{letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal}
+
+/* Etikett wie das rote Band im Logo */
+.over{display:inline-flex;width:fit-content;padding:6px 12px;border-radius:5px;background:var(--red);color:#fff;letter-spacing:.14em;line-height:1.5}
+.hero .over{font-size:11px;letter-spacing:.1em}
+.over::before{display:none}
+
+/* Kopf in Logo-Gelb */
+.top{border-bottom:0;box-shadow:0 1px 0 rgba(31,22,17,.16)}
+.logo{color:var(--red-deep)}
+.logo small{color:var(--text)}
+.lang button{color:var(--text)}
+
+/* Start: gelb, darunter das rote Band */
+.hero{background:var(--brand)}
+.lead,.facts{color:#34261b}
+.plate{box-shadow:0 0 0 10px #fff,0 30px 60px rgba(120,80,0,.35)}
+.stage::before{border-width:2px}
+.week{background:var(--red);color:#fff;border:0;box-shadow:0 18px 40px rgba(110,15,20,.4)}
+.week b,.week strong{color:var(--brand)}
+.week small{color:#ffe7e0}
+.ways{--ways-line:rgba(255,255,255,.28);background:var(--red);color:#fff;border:0}
+.ways li{border-color:rgba(255,255,255,.28)}
+.ways svg{color:var(--brand)}
+.ways p{color:#ffe7e0}
+
+/* Speisekarte */
+.cats a[aria-current="true"]{background:var(--red);color:#fff}
+.sec-h h3{color:var(--red-deep)}
+.item .nm{font-weight:600}
+.price{color:var(--red-deep)}
+
+/* Sunday Roast auf Gelb */
+.roast{background:var(--brand)}
+.roast .sub{color:#34261b}
+.burst{border-width:2px}
+.burst span{color:#34261b}
+
+.visit{background:var(--bg)}
+.ticket{box-shadow:none}
+footer{border-top:0}
+
+@media (min-width:720px){
+  .ways li+li{border-left-color:rgba(255,255,255,.28)}
+}
+@media (min-width:960px){
+  .logo{font-size:32px}
+  .hero .over{font-size:12.5px;letter-spacing:.14em}
+}
