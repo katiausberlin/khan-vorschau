@@ -7,6 +7,19 @@
 <meta name="description" content="Khan in Çatalköy: Indian curries and European classics. Open every day from 11am till late. See the menu, order and book a table.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f9e755">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/icon-180.png">
+<!-- Link-Vorschau in WhatsApp, Facebook und Co. Die Adressen müssen vollständig sein: beim Umzug auf die echte Adresse anpassen. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Khan">
+<meta property="og:title" content="Khan · Indian &amp; European Restaurant · Çatalköy">
+<meta property="og:description" content="Indian curries and European classics in Çatalköy. See the menu, order on WhatsApp and book a table.">
+<meta property="og:url" content="https://katiausberlin.github.io/khan-vorschau/">
+<meta property="og:image" content="https://katiausberlin.github.io/khan-vorschau/bilder/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="bilder/curry-1.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,6 +40,7 @@
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.500"/><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.800-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100L3.200 9.400l6.100-.800L12 3Z"/></symbol>
 </svg>
 
@@ -60,10 +74,11 @@
       <ul class="facts">
         <li><span class="dot" data-status-dot aria-hidden="true"></span><span data-status></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><a data-rating target="_blank" rel="noopener"></a></li>
+        <li><svg class="i" aria-hidden="true"><use href="#bag"/></svg><span data-i18n="order.short"></span></li>
       </ul>
     </div>
     <div class="stage">
-      <div class="plate"><img data-img="hero" alt="" width="1100" height="1100"></div>
+      <div class="plate"><img data-img="hero" alt="" width="1100" height="1100" fetchpriority="high"></div>
       <a class="week" href="#roast">
         <b data-i18n="roast.every">Every Sunday</b>
         <span>Sunday Roast<small data-roast-line></small></span>
@@ -93,6 +108,22 @@
   </div>
 </section>
 
+<section class="voices" id="reviews" data-voices hidden>
+  <div class="wrap grid">
+    <div>
+      <p class="over" data-i18n="rev.over">Google reviews</p>
+      <h2 data-i18n="rev.h2">What our guests <em>say.</em></h2>
+      <p class="num"><strong data-rating-value></strong><span><span class="stars" data-stars aria-hidden="true"></span><span data-rating-count></span></span></p>
+      <a class="btn ghost" data-rating-link target="_blank" rel="noopener"><span data-i18n="rev.all">Read all reviews on Google</span></a>
+    </div>
+    <div>
+      <ul class="praise" data-praise></ul>
+      <figure class="quote" data-quote><blockquote data-quote-text lang="en"></blockquote><figcaption data-quote-by></figcaption></figure>
+      <p class="note" data-i18n="rev.note"></p>
+    </div>
+  </div>
+</section>
+
 <section class="menu" id="menu">
   <div class="wrap">
     <div class="side">
@@ -101,6 +132,7 @@
         <h2 data-i18n="menu.h2">Pick your dishes, <em>send the order.</em></h2>
         <p data-i18n="menu.p"></p>
         <p class="when"><svg class="i" aria-hidden="true"><use href="#clock"/></svg><span data-i18n="order.hours"></span></p>
+        <p class="when" data-included-row><svg class="i" aria-hidden="true"><use href="#fork"/></svg><span data-included></span></p>
       </div>
       <nav class="cats" aria-label="Menu categories" data-cats></nav>
     </div>
@@ -134,6 +166,7 @@
       <div class="links">
         <a class="btn" data-maps target="_blank" rel="noopener"><span data-i18n="directions">Get directions</span> <span class="arr"><svg class="i" aria-hidden="true"><use href="#pin"/></svg></span></a>
         <a class="btn ghost" data-tel><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone></span></a>
+        <a class="btn ghost" data-wa target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span>WhatsApp</span></a>
       </div>
       <div class="map"><iframe data-map title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
@@ -169,6 +202,12 @@
   </div>
 </footer>
 
+<nav class="dock" aria-label="Quick links">
+  <a href="#menu"><svg class="i" aria-hidden="true"><use href="#fork"/></svg><span data-i18n="dock.menu">Menu</span></a>
+  <a href="#book"><svg class="i" aria-hidden="true"><use href="#cal"/></svg><span data-i18n="dock.book">Book</span></a>
+  <a data-tel><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-i18n="dock.call">Call</span></a>
+  <a data-maps target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#pin"/></svg><span data-i18n="dock.map">Directions</span></a>
+</nav>
 <button class="obar" type="button" data-open-cart data-obar><span><span data-i18n="obar">View order</span> · <span data-count>0</span></span><span data-sum></span></button>
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
@@ -179,19 +218,27 @@
       <p class="empty" data-cart-empty data-i18n="cart.empty" hidden>Your order is empty.</p>
       <ul class="lines" data-lines></ul>
       <div data-cart-form>
+        <div class="extras" data-extras hidden><p class="lbl" data-i18n="cart.extra">Anything to go with it?</p><div class="xrow" data-extra-row></div></div>
         <div class="total"><span data-i18n="total">Total</span><strong data-sum></strong></div>
+        <p class="incl" data-included-row><span data-included></span></p>
+        <div data-order-fields>
         <fieldset class="types"><legend data-i18n="type.q">How would you like it?</legend><div class="seg" data-types></div></fieldset>
         <div class="fields">
           <div class="fld full" data-addr-fld hidden><label for="oaddr" data-i18n="addr">Delivery address</label><input id="oaddr" type="text" autocomplete="street-address"><p class="err" id="oaddr-err" role="alert" hidden></p></div>
-          <div class="fld full"><label for="otime" data-i18n="time">Time</label><select id="otime"></select></div>
+          <div class="fld full"><label for="otime" data-otime-label>Time</label><select id="otime"></select></div>
           <div class="fld full"><label for="oname" data-i18n="name">Your name</label><input id="oname" type="text" autocomplete="name"><p class="err" id="oname-err" role="alert" hidden></p></div>
           <div class="fld full"><label for="onote" data-i18n="onote">Note for the kitchen (optional)</label><input id="onote" type="text"></div>
         </div>
-        <p class="closed" data-closed hidden></p>
+        </div>
       </div>
     </div>
     <footer class="sheet-f" data-cart-foot>
       <button class="btn wa" type="button" data-send-order><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span data-i18n="send.order">Send order on WhatsApp</span></button>
+      <p class="closed" data-closed hidden></p>
+      <div class="alt" data-closed-actions hidden>
+        <a class="btn" href="#book" data-close><span data-i18n="nav.book">Book a table</span> <span class="arr"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <a class="btn ghost" data-tel><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span data-phone></span></a>
+      </div>
       <button class="clear" type="button" data-clear data-i18n="clear">Clear order</button>
     </footer>
   </form>

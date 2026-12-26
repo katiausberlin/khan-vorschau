@@ -5,7 +5,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const KEY = { cart: R.id + '-cart-v1', lang: R.id + '-lang' };
+  const KEY = { cart: R.id + '-cart-v1', lang: R.id + '-lang', name: R.id + '-name' };
   const LOCALE = { en: 'en-GB', tr: 'tr-TR', de: 'de-DE' };
 
   /* ---------- Texte der Oberfläche ---------- */
@@ -42,7 +42,12 @@
       addr: 'Delivery address', asap: 'As soon as possible', onote: 'Note for the kitchen (optional)',
       'send.order': 'Send order on WhatsApp', clear: 'Clear order',
       'err.name': 'Please enter your name.', 'err.addr': 'Please enter the delivery address.',
-      'order.hours': 'We take online orders every day from {ofrom} to {ountil}.'
+      'order.hours': 'We take online orders every day from {ofrom} to {ountil}, for pick-up at the restaurant from {pfrom}.',
+      'pickup.time': 'Pick-up time',
+      'rev.over': 'Google reviews', 'rev.h2': 'What our guests <em>say.</em>', 'rev.count': '{n} reviews on Google', 'rev.all': 'Read all reviews on Google', 'rev.src': 'Google review', 'rev.note': 'Summarised from the reviews on Google.',
+      'order.short': 'Online orders {ofrom} – {ountil}', 'order.saved': 'Your selection stays saved on this device.',
+      'cart.extra': 'Anything to go with it?',
+      'dock.menu': 'Menu', 'dock.book': 'Book', 'dock.call': 'Call', 'dock.map': 'Directions'
     },
     tr: {
       skip: 'Menüye geç',
@@ -76,7 +81,12 @@
       addr: 'Teslimat adresi', asap: 'En kısa sürede', onote: 'Mutfağa not (isteğe bağlı)',
       'send.order': 'Siparişi WhatsApp’tan gönder', clear: 'Siparişi temizle',
       'err.name': 'Lütfen adınızı girin.', 'err.addr': 'Lütfen teslimat adresini girin.',
-      'order.hours': 'Online siparişleri her gün {ofrom} – {ountil} saatleri arasında alıyoruz.'
+      'order.hours': 'Online siparişleri her gün {ofrom} – {ountil} saatleri arasında alıyoruz; siparişler {pfrom} itibarıyla restorandan teslim alınabilir.',
+      'pickup.time': 'Teslim alma saati',
+      'rev.over': 'Google yorumları', 'rev.h2': 'Misafirlerimiz <em>ne diyor?</em>', 'rev.count': 'Google’da {n} yorum', 'rev.all': 'Tüm yorumları Google’da oku', 'rev.src': 'Google yorumu', 'rev.note': 'Google’daki yorumlardan özetlenmiştir.',
+      'order.short': 'Online sipariş {ofrom} – {ountil}', 'order.saved': 'Seçiminiz bu cihazda kayıtlı kalır.',
+      'cart.extra': 'Yanına bir şey ister misiniz?',
+      'dock.menu': 'Menü', 'dock.book': 'Rezervasyon', 'dock.call': 'Ara', 'dock.map': 'Yol tarifi'
     },
     de: {
       skip: 'Zur Speisekarte springen',
@@ -110,7 +120,12 @@
       addr: 'Lieferadresse', asap: 'So bald wie möglich', onote: 'Hinweis für die Küche (optional)',
       'send.order': 'Bestellung per WhatsApp senden', clear: 'Bestellung leeren',
       'err.name': 'Bitte geben Sie Ihren Namen ein.', 'err.addr': 'Bitte geben Sie die Lieferadresse ein.',
-      'order.hours': 'Online-Bestellungen nehmen wir täglich von {ofrom} bis {ountil} Uhr an.'
+      'order.hours': 'Online-Bestellungen nehmen wir täglich von {ofrom} bis {ountil} Uhr an, Abholung im Restaurant ab {pfrom} Uhr.',
+      'pickup.time': 'Abholzeit',
+      'rev.over': 'Google-Bewertungen', 'rev.h2': 'Das sagen <em>unsere Gäste.</em>', 'rev.count': '{n} Bewertungen auf Google', 'rev.all': 'Alle Bewertungen auf Google lesen', 'rev.src': 'Google-Bewertung', 'rev.note': 'Zusammengefasst aus den Bewertungen auf Google.',
+      'order.short': 'Online-Bestellung {ofrom} – {ountil} Uhr', 'order.saved': 'Ihre Auswahl bleibt auf diesem Gerät gespeichert.',
+      'cart.extra': 'Noch etwas dazu?',
+      'dock.menu': 'Speisekarte', 'dock.book': 'Reservieren', 'dock.call': 'Anrufen', 'dock.map': 'Route'
     }
   };
   /* Die Nachricht ans Restaurant ist immer englisch. */
@@ -126,7 +141,7 @@
 
   const money = n => n + '\u00a0' + R.currency; // ohne Tausenderpunkt, wie auf der gedruckten Karte
   const L = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] || v.en) : v;
-  const VARS = () => ({ open: R.hours.open, ofrom: R.hours.orderFrom || R.hours.open, ountil: R.hours.orderUntil || R.hours.lastOrders, price: money(R.roast.price), from: R.roast.from, until: R.roast.until });
+  const VARS = () => ({ open: R.hours.open, ofrom: R.hours.orderFrom || R.hours.open, ountil: R.hours.orderUntil || R.hours.lastOrders, pfrom: R.hours.pickupFrom || R.hours.orderFrom || R.hours.open, price: money(R.roast.price), from: R.roast.from, until: R.roast.until });
   const t = (k, vars) => {
     let s = (UI[lang] && UI[lang][k]) || UI.en[k] || k;
     Object.entries({ ...VARS(), ...(vars || {}) }).forEach(([a, b]) => { s = s.replaceAll('{' + a + '}', b); });
@@ -138,7 +153,7 @@
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   R.menu.forEach(sec => sec.groups.forEach((g, gi) => g.items.forEach(it => {
     it.id = `${sec.id}-${gi}-${slug(it.n)}`;
-    ITEMS.set(it.id, { it, spice: !!g.spice });
+    ITEMS.set(it.id, { it, spice: !!g.spice, extra: !!(g.extra || it.extra) });
   })));
 
   /* ---------- Zeit am Ort des Restaurants ---------- */
@@ -163,14 +178,16 @@
   try {
     cart = JSON.parse(localStorage.getItem(KEY.cart) || '[]').filter(l => l && ITEMS.has(l.id) && !ITEMS.get(l.id).it.off && l.qty > 0);
   } catch (e) { cart = []; }
-  const save = () => { try { localStorage.setItem(KEY.cart, JSON.stringify(cart)); } catch (e) { /* ohne Speicher weiter */ } };
+  let stored = true; // false, wenn das Gerät nichts speichern lässt – dann verspricht die Seite es auch nicht
+  const save = () => { try { localStorage.setItem(KEY.cart, JSON.stringify(cart)); stored = true; } catch (e) { stored = false; } };
+  const remember = name => { try { localStorage.setItem(KEY.name, name); } catch (e) { /* ohne Speicher weiter */ } };
   const count = () => cart.reduce((a, l) => a + l.qty, 0);
   const total = () => cart.reduce((a, l) => a + l.qty * ITEMS.get(l.id).it.p, 0);
-  function add(id, spice) {
+  function add(id, spice, quiet) {
     const line = cart.find(l => l.id === id && l.spice === (spice || null));
     if (line) line.qty += 1; else cart.push({ id, spice: spice || null, qty: 1 });
     save(); paintCart();
-    toast(t('added', { name: ITEMS.get(id).it.n }));
+    if (!quiet) toast(t('added', { name: ITEMS.get(id).it.n }));
   }
 
   let toastTimer;
@@ -206,8 +223,29 @@
     const rating = $('[data-rating]');
     rating.textContent = t('reviews', { v: R.rating.value, n: R.rating.count });
     rating.href = R.rating.url;
-    $('[data-rating-link]').href = R.rating.url;
+    $$('[data-rating-link]').forEach(el => { el.href = R.rating.url; });
     $('[data-facebook]').href = R.social.facebook;
+
+    /* Was im Preis steckt (aus der Daten-Datei) */
+    $$('[data-included-row]').forEach(el => { el.hidden = !R.notes; });
+    $$('[data-included]').forEach(el => { el.textContent = R.notes ? L(R.notes.included) : ''; });
+
+    /* Gästestimmen */
+    const rev = R.reviews;
+    $('[data-voices]').hidden = !rev;
+    if (rev) {
+      const val = $('[data-rating-value]');
+      val.textContent = R.rating.value;
+      val.setAttribute('aria-label', R.rating.value + ' / 5');
+      $('[data-stars]').innerHTML = '<svg viewBox="0 0 24 24"><use href="#star"/></svg>'.repeat(5);
+      $('[data-rating-count]').textContent = t('rev.count', { n: R.rating.count });
+      $('[data-praise]').innerHTML = L(rev.points).map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+      $('[data-quote]').hidden = !rev.quote;
+      if (rev.quote) {
+        $('[data-quote-text]').textContent = '\u201c' + rev.quote.text + '\u201d';
+        $('[data-quote-by]').textContent = rev.quote.by + ' · ' + t('rev.src');
+      }
+    }
 
     $$('[data-roast-price]').forEach(el => { el.textContent = money(R.roast.price); });
     $('[data-roast-line]').textContent = `${R.roast.from} – ${R.roast.until} · ${t('roast.two')}`;
@@ -219,7 +257,8 @@
     $('[data-addr]').textContent = L(R.address.line);
     $('[data-region]').textContent = L(R.address.region);
     $('[data-addr-full]').textContent = `${R.address.headline.replace(/<[^>]+>/g, '').replace(/\.$/, '')} — ${L(R.address.line)}`;
-    $('[data-maps]').href = R.address.mapsUrl;
+    $$('[data-maps]').forEach(el => { el.href = R.address.mapsUrl; });
+    $$('[data-wa]').forEach(el => { el.hidden = !R.whatsapp; el.href = 'https://wa.me/' + R.whatsapp; });
     const map = $('[data-map]');
     if (!map.getAttribute('src')) map.src = R.address.mapEmbed;
     $('[data-preview]').hidden = !R.preview;
@@ -241,7 +280,7 @@
             ${it.off ? `<span class="tag">${t('nottoday')}</span>` : `<button class="plus" type="button" data-add="${it.id}" aria-label="${esc(t('add.aria', { name: it.n }))}"></button>`}
           </li>`).join('')}
         </ul>`).join('')}
-      </div>`).join('') + `<p class="note">${t('menu.note')}</p>`;
+      </div>`).join('') + `<p class="note">${t('menu.note')}${R.notes ? ' ' + esc(L(R.notes.drinks)) : ''}</p>`;
 
     if (spyObserver) spyObserver.disconnect();
     const links = new Map($$('[data-cats] a').map(a => [a.getAttribute('href').slice(1), a]));
@@ -258,6 +297,7 @@
   }
 
   /* ---------- Bestellkorb ---------- */
+  let orderOpen = true; // setzt paintOrderForm: liegt die Uhrzeit in der Bestellzeit?
   const PLUS = '<svg class="i" aria-hidden="true"><use href="#plus"/></svg>';
   function paintCart() {
     const n = count();
@@ -283,29 +323,43 @@
         <span class="price">${money(it.p * l.qty)}</span>
       </li>`;
     }).join('');
+
+    /* Ergänzungen: Gerichte mit extra: true, die noch nicht im Korb liegen – nur, solange bestellt werden kann */
+    const extras = n > 0 && orderOpen ? [...ITEMS.values()].filter(x => x.extra && !x.it.off && !per.has(x.it.id)) : [];
+    $('[data-extras]').hidden = !extras.length;
+    $('[data-extra-row]').innerHTML = extras.map(x => `<button type="button" data-extra="${x.it.id}" aria-label="${esc(t('add.aria', { name: x.it.n }))}">${esc(x.it.n)}<span>${money(x.it.p)}</span>${PLUS}</button>`).join('');
   }
 
   function paintOrderForm() {
     const picked = ($('[name="otype"]:checked') || {}).value || R.orderTypes[0];
     $('[data-types]').innerHTML = R.orderTypes.map(k => `<label><input type="radio" name="otype" value="${k}"${k === picked ? ' checked' : ''}>${t(k)}</label>`).join('');
     $('[data-addr-fld]').hidden = picked !== 'delivery';
+    $('.types').hidden = R.orderTypes.length < 2; // nur eine Art (z. B. nur Abholung): keine Auswahl zeigen
+    $('[data-otime-label]').innerHTML = t(R.orderTypes.length === 1 && picked === 'takeaway' ? 'pickup.time' : 'time');
 
     /* Bestellt wird nur in der Bestellzeit; außerhalb zeigt der Korb die Zeiten und sendet nicht. */
     const n = now();
     const from = toMin(R.hours.orderFrom || R.hours.open);
     const until = toMin(R.hours.orderUntil || R.hours.lastOrders);
     const openNow = n.mins >= from && n.mins <= until;
+    orderOpen = openNow;
+    /* Abholung frühestens ab pickupFrom: davor gibt es kein „so bald wie möglich“, die erste Zeit ist dann pickupFrom. */
+    const pick = toMin(R.hours.pickupFrom || R.hours.orderFrom || R.hours.open);
+    const asap = openNow && n.mins + 30 >= pick;
     const slots = [];
-    if (openNow) for (let m = Math.ceil((n.mins + 30) / 15) * 15; m <= until; m += 15) slots.push(toHM(m));
+    if (openNow) for (let m = Math.max(Math.ceil((n.mins + 30) / 15) * 15, pick); m <= until; m += 15) slots.push(toHM(m));
     const sel = $('#otime');
     const keep = sel.value;
-    sel.innerHTML = (openNow ? `<option value="asap">${t('asap')}</option>` : '') + slots.map(s => `<option>${s}</option>`).join('');
+    sel.innerHTML = (asap ? `<option value="asap">${t('asap')}</option>` : '') + slots.map(s => `<option>${s}</option>`).join('');
     if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
     $('[data-closed]').hidden = openNow;
-    $('[data-closed]').textContent = t('order.hours');
+    $('[data-closed]').textContent = t('order.hours') + (stored ? ' ' + t('order.saved') : '');
+    $('[data-order-fields]').hidden = !openNow;
     sel.closest('.fld').hidden = !openNow;
     sel.disabled = !openNow;
     $('[data-send-order]').disabled = !openNow;
+    $('[data-send-order]').hidden = !openNow;
+    $('[data-closed-actions]').hidden = openNow;
   }
 
   function need(input, errEl, key) {
@@ -340,6 +394,7 @@
       return `${l.qty}× ${it.n}${it.d ? ` (${it.d})` : ''}${l.spice ? ` · ${MSG[l.spice]}` : ''} — ${money(it.p * l.qty)}`;
     });
     const note = $('#onote').value.trim();
+    remember($('#oname').value.trim());
     send([
       `*New order · ${R.name}*`,
       `${MSG[type]} · ${when}`,
@@ -382,6 +437,7 @@
   function sendBooking() {
     if (!need($('#bname'), $('#bname-err'), 'err.name')) { $('#bname').focus(); return; }
     const note = $('#bnote').value.trim();
+    remember($('#bname').value.trim());
     send([
       `*Table booking · ${R.name}*`,
       `Date: ${niceDate($('#bdate').value, 'en-GB', true)}`,
@@ -417,6 +473,7 @@
       return;
     }
     if (el.matches('[data-level]')) { $('#spice').close(); add(pending, el.dataset.level); return; }
+    if (el.matches('[data-extra]')) { add(el.dataset.extra, null, true); return; }
     if (el.matches('[data-open-cart]')) { paintOrderForm(); $('#cart').showModal(); paintCart(); return; }
     if (el.matches('[data-qty]')) {
       const line = cart[Number(el.dataset.qty)];
@@ -468,6 +525,10 @@
     paintCart();
     fillTimes();
   }
+  try {
+    const known = localStorage.getItem(KEY.name);
+    if (known) { $('#oname').value = known; $('#bname').value = known; }
+  } catch (e) { /* ohne Speicher weiter */ }
   paintAll();
   setInterval(() => {
     const open = now().mins >= OPEN;
