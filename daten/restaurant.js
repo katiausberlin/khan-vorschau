@@ -9,6 +9,8 @@
   Angaben von Kati (26.12.2026): bestellen ab 17 Uhr, abholen ab 18 Uhr;
   keine Lieferung, nur Abholung im Restaurant; Reis und Brot sind beim
   Hauptgericht inbegriffen (nicht bei Vorspeisen und Desserts), Getränke extra.
+  Kati (27.12.2026): Reis und Brot nur bei den indischen Hauptgerichten; die Zahl
+  der Google-Bewertungen nicht zeigen; Schreibweisen der Gerichte wie auf der Karte.
 
   Entscheidungen von Kati (22.12.2026): Name "Khan" ohne 's, Sprachen
   Englisch, Türkisch, Deutsch. Die drei mexikanischen Gerichte der
@@ -23,7 +25,7 @@ window.RESTAURANT = {
   kind: { en: 'Indian & European Restaurant & Bar', tr: 'Hint & Avrupa Restoranı ve Bar', de: 'Indisches & europäisches Restaurant & Bar' },
   place: 'Çatalköy',
 
-  phone: { show: '0533 861 72 24', tel: '+905338617224' },
+  phone: { show: '+90 533 861 72 24', tel: '+905338617224' },
   whatsapp: '905338617224', // Bestellungen und Reservierungen; nur Ziffern mit Ländervorwahl. Leer = Seite zeigt die Nachricht nur als Vorschau.
 
   address: {
@@ -43,7 +45,7 @@ window.RESTAURANT = {
     pickupFrom: '18:00'  // früheste Abholzeit (Kati, 26.12.2026: "ab 17 Uhr … tätigen, ab 18 Uhr abholen")
   },
 
-  rating: { value: '4.9', count: 35, url: 'https://share.google/GvMDRIiW6irr8KdWV' }, // Stand 26.12.2026, fester Wert
+  rating: { value: '4.9', count: 35, url: 'https://share.google/GvMDRIiW6irr8KdWV' }, // Stand 26.12.2026, fester Wert. Die Anzahl wird auf der Seite nicht gezeigt (Kati, 27.12.2026).
   social: { facebook: 'https://www.facebook.com/p/Khan-Indian-Restaurant-%C3%87atalkoy-61571016117063/' },
 
   currency: '₺',
@@ -51,9 +53,10 @@ window.RESTAURANT = {
   spiceLevels: ['mild', 'medium', 'hot', 'veryhot'], // ANNAHME: Stufen vom Vorbild übernommen
   maxGuests: 40,
 
-  /* Kati, 26.12.2026: "Reis und Brot sind mit inklusive bei der Hauptspeise. Bei Vorspeisen und Dessert nicht." Getränke extra. */
+  /* Kati, 26.12.2026: "Reis und Brot sind mit inklusive bei der Hauptspeise. Bei Vorspeisen und Dessert nicht." Getränke extra.
+     Kati, 27.12.2026: gilt für die indischen Hauptgerichte, nicht für die europäische Karte. */
   notes: {
-    included: { en: 'Rice and bread are included with every main course.', tr: 'Pilav ve ekmek her ana yemeğe dahildir.', de: 'Reis und Brot sind bei jedem Hauptgericht inklusive.' },
+    included: { en: 'Rice and bread are included with every Indian main course.', tr: 'Pilav ve ekmek her Hint ana yemeğine dahildir.', de: 'Reis und Brot sind bei jedem indischen Hauptgericht inklusive.' },
     drinks: { en: 'Drinks are extra.', tr: 'İçecekler ayrıca ücretlendirilir.', de: 'Getränke werden extra berechnet.' }
   },
 
@@ -98,7 +101,8 @@ window.RESTAURANT = {
   },
 
   /*
-    Speisekarte. Pro Gericht: n = Name, p = Preis, d = Zusatz von der Karte,
+    Speisekarte. Pro Gericht: n = Name, p = Preis, d = Zusatz von der Karte
+    (englisch wie gedruckt, dazu die Übersetzung für Türkisch und Deutsch),
     v = vegetarisch laut Karte, off = heute nicht verfügbar.
     spice: true = beim Hinzufügen wird die Schärfe abgefragt.
     extra: true (am Gericht oder an der Gruppe) = wird im Bestellkorb unter
@@ -112,11 +116,11 @@ window.RESTAURANT = {
       groups: [{ items: [
         { n: 'Mixed Starter', p: 300 },
         { n: 'Sartaj Soup', p: 300 },
-        { n: 'Pakora', d: 'Vegetable', p: 300, v: true },
+        { n: 'Pakora', d: { en: 'Vegetable', tr: 'Sebze', de: 'Gemüse' }, p: 300, v: true },
         { n: 'Samosa', p: 300 },
         { n: 'Onion Bhaji', p: 300 },
         { n: 'Chicken Pakora', p: 400 },
-        { n: 'Poppadom', d: 'Each', p: 100, extra: true }
+        { n: 'Poppadom', d: { en: 'Each', tr: 'Adet', de: 'pro Stück' }, p: 100, extra: true }
       ] }]
     },
     {
@@ -127,11 +131,11 @@ window.RESTAURANT = {
         { n: 'Buttered Chicken', p: 750 },
         { n: 'Chicken Curry', p: 700 },
         { n: 'Chicken Balti', p: 700 },
-        { n: 'Chicken Korma', d: 'Cream & coconut', p: 750 },
-        { n: 'Chicken Dopiaza', d: 'Onion & tomato', p: 750 },
+        { n: 'Chicken Korma', d: { en: 'Cream & coconut', tr: 'Krema & hindistan cevizi', de: 'Sahne & Kokos' }, p: 750 },
+        { n: 'Chicken Dopiaza', d: { en: 'Onion & tomato', tr: 'Soğan & domates', de: 'Zwiebel & Tomate' }, p: 750 },
         { n: 'Chicken Bhuna', p: 750 },
-        { n: 'Chicken Pasanda', d: 'Yoghurt / cream', p: 750 },
-        { n: 'Chicken Saag', d: 'Spinach', p: 750 },
+        { n: 'Chicken Pasanda', d: { en: 'Yoghurt / cream', tr: 'Yoğurt / krema', de: 'Joghurt / Sahne' }, p: 750 },
+        { n: 'Chicken Saag', d: { en: 'Spinach', tr: 'Ispanak', de: 'Spinat' }, p: 750 },
         { n: 'Chicken Jalfrazi', p: 750 },
         { n: 'Chicken Dhan Sak', p: 750 },
         { n: 'Chicken Rogan Josh', p: 750 },
@@ -147,8 +151,8 @@ window.RESTAURANT = {
       groups: [{ spice: true, items: [
         { n: 'Beef Curry', p: 950 },
         { n: 'Beef Balti', p: 950 },
-        { n: 'Beef Saag', d: 'Spinach', p: 950 },
-        { n: 'Beef Achara', d: 'Lime pickle', p: 950 },
+        { n: 'Beef Saag', d: { en: 'Spinach', tr: 'Ispanak', de: 'Spinat' }, p: 950 },
+        { n: 'Beef Achara', d: { en: 'Lime pickle', tr: 'Misket limonu turşusu', de: 'Limetten-Pickle' }, p: 950 },
         { n: 'Beef Dhan Sak', p: 950 },
         { n: 'Beef Biriyani', p: 950 },
         { n: 'Beef Karahi', p: 950 }
@@ -161,7 +165,7 @@ window.RESTAURANT = {
       groups: [{ spice: true, items: [
         { n: 'Lamb Curry', p: 1200 },
         { n: 'Lamb Balti', p: 1200 },
-        { n: 'Lamb Saag', d: 'Spinach', p: 1200 },
+        { n: 'Lamb Saag', d: { en: 'Spinach', tr: 'Ispanak', de: 'Spinat' }, p: 1200 },
         { n: 'Lamb Dhan Sak', p: 1200 },
         { n: 'Lamb Pasanda', p: 1200 }
       ] }]
@@ -207,7 +211,7 @@ window.RESTAURANT = {
           { n: 'King Prawns', p: 390 }
         ] },
         { title: { en: 'Chicken', tr: 'Tavuk', de: 'Hähnchen' }, items: [
-          { n: 'Chicken Breast', d: 'Mushrooms / brandy', p: 700 },
+          { n: 'Chicken Breast', d: { en: 'Mushrooms / brandy', tr: 'Mantar / brendi', de: 'Pilze / Brandy' }, p: 700 },
           { n: 'Chicken in Honey and Mustard', p: 700 },
           { n: 'Chicken Breast and Chips', p: 550 },
           { n: 'Chicken a la King', p: 700 },

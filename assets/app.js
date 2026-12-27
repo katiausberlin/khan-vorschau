@@ -17,7 +17,7 @@
       'hero.h1': 'Fire, spice and a table <em>in the garden.</em>',
       'hero.lead': 'Indian curries and European classics — open every day from 11am till late, for lunch and dinner.',
       'status.open': 'Open now · till late', 'status.closed': 'Opens daily at {open}',
-      reviews: '{v} · {n} Google reviews',
+      reviews: '{v} on Google',
       'f1.t': 'Open 7 days', 'f1.d': '11am till late, for lunch and dinner.',
       'f2.t': 'Two menus', 'f2.d': 'Indian and European — plus seafood and desserts.',
       'f3.d': 'Two courses for {price}, {from} – {until}.',
@@ -25,7 +25,7 @@
       'about.over': 'About Khan', 'about.h2': 'A passion <em>to serve.</em>',
       'menu.over': 'Menu &amp; online order', 'menu.h2': 'Pick your dishes, <em>send the order.</em>',
       'menu.p': 'Add dishes, choose how spicy you like your curry and send the order to us on WhatsApp.',
-      'menu.note': 'Prices in Turkish lira. <b class="veg">V</b> vegetarian.',
+      'menu.note': 'Prices in Turkish lira. <b class="veg">V</b> vegetarian.', 'veg': 'Vegetarian',
       'add.aria': 'Add {name}', added: 'Added: {name}', nottoday: 'Not today',
       'spice.q': 'How spicy?', mild: 'Mild', medium: 'Medium', hot: 'Hot', veryhot: 'Very hot', cancel: 'Cancel',
       'roast.every': 'Every Sunday', 'roast.h2': 'Sunday Roast, <em>two courses.</em>', 'roast.p': 'Main course plus starter or dessert.',
@@ -44,7 +44,7 @@
       'err.name': 'Please enter your name.', 'err.addr': 'Please enter the delivery address.',
       'order.hours': 'We take online orders every day from {ofrom} to {ountil}, for pick-up at the restaurant from {pfrom}.',
       'pickup.time': 'Pick-up time',
-      'rev.over': 'Google reviews', 'rev.h2': 'What our guests <em>say.</em>', 'rev.count': '{n} reviews on Google', 'rev.all': 'Read all reviews on Google', 'rev.src': 'Google review', 'rev.note': 'Summarised from the reviews on Google.',
+      'rev.over': 'Google reviews', 'rev.h2': 'What our guests <em>say.</em>', 'rev.on': 'on Google', 'rev.all': 'Read all reviews on Google', 'rev.src': 'Google review', 'rev.note': 'Summarised from the reviews on Google.',
       'order.short': 'Online orders {ofrom} – {ountil}', 'order.saved': 'Your selection stays saved on this device.',
       'cart.extra': 'Anything to go with it?',
       'dock.menu': 'Menu', 'dock.book': 'Book', 'dock.call': 'Call', 'dock.map': 'Directions'
@@ -56,7 +56,7 @@
       'hero.h1': 'Ateş, baharat ve <em>bahçede bir masa.</em>',
       'hero.lead': 'Hint körileri ve Avrupa klasikleri — her gün 11:00’den geç saatlere kadar, öğle ve akşam yemeği için açığız.',
       'status.open': 'Şu an açık · geç saate kadar', 'status.closed': 'Her gün {open}’de açılır',
-      reviews: '{v} · {n} Google yorumu',
+      reviews: 'Google’da {v}',
       'f1.t': 'Haftanın 7 günü açık', 'f1.d': '11:00’den geç saatlere kadar, öğle ve akşam yemeği.',
       'f2.t': 'İki mutfak', 'f2.d': 'Hint ve Avrupa — ayrıca deniz ürünleri ve tatlılar.',
       'f3.d': 'İki çeşit {price}, {from} – {until}.',
@@ -64,7 +64,7 @@
       'about.over': 'Khan hakkında', 'about.h2': 'Hizmet <em>tutkusu.</em>',
       'menu.over': 'Menü &amp; online sipariş', 'menu.h2': 'Yemeklerini seç, <em>siparişini gönder.</em>',
       'menu.p': 'Yemekleri ekleyin, körinizin acı seviyesini seçin ve siparişi WhatsApp’tan bize gönderin.',
-      'menu.note': 'Fiyatlar Türk lirasıdır. <b class="veg">V</b> vejetaryen.',
+      'menu.note': 'Fiyatlar Türk lirasıdır. <b class="veg">V</b> vejetaryen.', 'veg': 'Vejetaryen',
       'add.aria': '{name} ekle', added: 'Eklendi: {name}', nottoday: 'Bugün yok',
       'spice.q': 'Ne kadar acı?', mild: 'Az acılı', medium: 'Orta', hot: 'Acı', veryhot: 'Çok acı', cancel: 'Vazgeç',
       'roast.every': 'Her Pazar', 'roast.h2': 'Sunday Roast, <em>iki çeşit.</em>', 'roast.p': 'Ana yemek ve yanında başlangıç ya da tatlı.',
@@ -83,7 +83,7 @@
       'err.name': 'Lütfen adınızı girin.', 'err.addr': 'Lütfen teslimat adresini girin.',
       'order.hours': 'Online siparişleri her gün {ofrom} – {ountil} saatleri arasında alıyoruz; siparişler {pfrom} itibarıyla restorandan teslim alınabilir.',
       'pickup.time': 'Teslim alma saati',
-      'rev.over': 'Google yorumları', 'rev.h2': 'Misafirlerimiz <em>ne diyor?</em>', 'rev.count': 'Google’da {n} yorum', 'rev.all': 'Tüm yorumları Google’da oku', 'rev.src': 'Google yorumu', 'rev.note': 'Google’daki yorumlardan özetlenmiştir.',
+      'rev.over': 'Google yorumları', 'rev.h2': 'Misafirlerimiz <em>ne diyor?</em>', 'rev.on': 'Google’da', 'rev.all': 'Tüm yorumları Google’da oku', 'rev.src': 'Google yorumu', 'rev.note': 'Google’daki yorumlardan özetlenmiştir.',
       'order.short': 'Online sipariş {ofrom} – {ountil}', 'order.saved': 'Seçiminiz bu cihazda kayıtlı kalır.',
       'cart.extra': 'Yanına bir şey ister misiniz?',
       'dock.menu': 'Menü', 'dock.book': 'Rezervasyon', 'dock.call': 'Ara', 'dock.map': 'Yol tarifi'
@@ -95,7 +95,7 @@
       'hero.h1': 'Feuer, Gewürze und ein Tisch <em>im Garten.</em>',
       'hero.lead': 'Indische Currys und europäische Klassiker — täglich ab 11 Uhr bis spät geöffnet, mittags und abends.',
       'status.open': 'Jetzt geöffnet · bis spät', 'status.closed': 'Öffnet täglich um {open} Uhr',
-      reviews: '{v} · {n} Google-Bewertungen',
+      reviews: '{v} auf Google',
       'f1.t': '7 Tage geöffnet', 'f1.d': 'Ab 11 Uhr bis spät, mittags und abends.',
       'f2.t': 'Zwei Küchen', 'f2.d': 'Indisch und europäisch — dazu Meeresfrüchte und Desserts.',
       'f3.d': 'Zwei Gänge für {price}, {from} – {until} Uhr.',
@@ -103,7 +103,7 @@
       'about.over': 'Über Khan', 'about.h2': 'Gastgeber <em>aus Leidenschaft.</em>',
       'menu.over': 'Speisekarte &amp; Online-Bestellung', 'menu.h2': 'Gerichte wählen, <em>Bestellung senden.</em>',
       'menu.p': 'Gerichte hinzufügen, die Schärfe für das Curry wählen und die Bestellung per WhatsApp an uns senden.',
-      'menu.note': 'Preise in türkischen Lira. <b class="veg">V</b> vegetarisch.',
+      'menu.note': 'Preise in türkischen Lira. <b class="veg">V</b> vegetarisch.', 'veg': 'Vegetarisch',
       'add.aria': '{name} hinzufügen', added: 'Hinzugefügt: {name}', nottoday: 'Heute nicht',
       'spice.q': 'Wie scharf?', mild: 'Mild', medium: 'Mittel', hot: 'Scharf', veryhot: 'Sehr scharf', cancel: 'Abbrechen',
       'roast.every': 'Jeden Sonntag', 'roast.h2': 'Sunday Roast, <em>zwei Gänge.</em>', 'roast.p': 'Hauptgang plus Vorspeise oder Dessert.',
@@ -122,7 +122,7 @@
       'err.name': 'Bitte geben Sie Ihren Namen ein.', 'err.addr': 'Bitte geben Sie die Lieferadresse ein.',
       'order.hours': 'Online-Bestellungen nehmen wir täglich von {ofrom} bis {ountil} Uhr an, Abholung im Restaurant ab {pfrom} Uhr.',
       'pickup.time': 'Abholzeit',
-      'rev.over': 'Google-Bewertungen', 'rev.h2': 'Das sagen <em>unsere Gäste.</em>', 'rev.count': '{n} Bewertungen auf Google', 'rev.all': 'Alle Bewertungen auf Google lesen', 'rev.src': 'Google-Bewertung', 'rev.note': 'Zusammengefasst aus den Bewertungen auf Google.',
+      'rev.over': 'Google-Bewertungen', 'rev.h2': 'Das sagen <em>unsere Gäste.</em>', 'rev.on': 'auf Google', 'rev.all': 'Alle Bewertungen auf Google lesen', 'rev.src': 'Google-Bewertung', 'rev.note': 'Zusammengefasst aus den Bewertungen auf Google.',
       'order.short': 'Online-Bestellung {ofrom} – {ountil} Uhr', 'order.saved': 'Ihre Auswahl bleibt auf diesem Gerät gespeichert.',
       'cart.extra': 'Noch etwas dazu?',
       'dock.menu': 'Speisekarte', 'dock.book': 'Reservieren', 'dock.call': 'Anrufen', 'dock.map': 'Route'
@@ -139,6 +139,7 @@
     return want.find(x => UI[x]) || 'en';
   })();
 
+  const rate = () => lang === 'en' ? R.rating.value : String(R.rating.value).replace('.', ',');
   const money = n => n + '\u00a0' + R.currency; // ohne Tausenderpunkt, wie auf der gedruckten Karte
   const L = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] || v.en) : v;
   const VARS = () => ({ open: R.hours.open, ofrom: R.hours.orderFrom || R.hours.open, ountil: R.hours.orderUntil || R.hours.lastOrders, pfrom: R.hours.pickupFrom || R.hours.orderFrom || R.hours.open, price: money(R.roast.price), from: R.roast.from, until: R.roast.until });
@@ -221,7 +222,7 @@
     $('[data-status]').textContent = t(open ? 'status.open' : 'status.closed');
     $('[data-status-dot]').classList.toggle('on', open);
     const rating = $('[data-rating]');
-    rating.textContent = t('reviews', { v: R.rating.value, n: R.rating.count });
+    rating.textContent = t('reviews', { v: rate() });
     rating.href = R.rating.url;
     $$('[data-rating-link]').forEach(el => { el.href = R.rating.url; });
     $('[data-facebook]').href = R.social.facebook;
@@ -235,10 +236,10 @@
     $('[data-voices]').hidden = !rev;
     if (rev) {
       const val = $('[data-rating-value]');
-      val.textContent = R.rating.value;
+      val.textContent = rate();
       val.setAttribute('aria-label', R.rating.value + ' / 5');
       $('[data-stars]').innerHTML = '<svg viewBox="0 0 24 24"><use href="#star"/></svg>'.repeat(5);
-      $('[data-rating-count]').textContent = t('rev.count', { n: R.rating.count });
+      $('[data-rating-count]').textContent = t('rev.on'); // ohne Anzahl (Kati, 27.12.2026)
       $('[data-praise]').innerHTML = L(rev.points).map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
       $('[data-quote]').hidden = !rev.quote;
       if (rev.quote) {
@@ -274,7 +275,7 @@
         ${s.groups.map(g => `${g.title ? `<h4 class="grp-h">${esc(L(g.title))}</h4>` : ''}
         <ul class="items">${g.items.map(it => `
           <li class="item${it.off ? ' off' : ''}">
-            <div class="nm">${esc(it.n)}${it.v ? ' <b class="veg" title="Vegetarian">V</b>' : ''}${it.d ? `<small>${esc(it.d)}</small>` : ''}</div>
+            <div class="nm">${esc(it.n)}${it.v ? ` <b class="veg" title="${esc(t('veg'))}">V</b>` : ''}${it.d ? `<small>${esc(L(it.d))}</small>` : ''}</div>
             <i aria-hidden="true"></i>
             <span class="price">${money(it.p)}</span>
             ${it.off ? `<span class="tag">${t('nottoday')}</span>` : `<button class="plus" type="button" data-add="${it.id}" aria-label="${esc(t('add.aria', { name: it.n }))}"></button>`}
@@ -391,7 +392,7 @@
     const when = $('#otime').value === 'asap' ? MSG.asap : $('#otime').value;
     const lines = cart.map(l => {
       const it = ITEMS.get(l.id).it;
-      return `${l.qty}× ${it.n}${it.d ? ` (${it.d})` : ''}${l.spice ? ` · ${MSG[l.spice]}` : ''} — ${money(it.p * l.qty)}`;
+      return `${l.qty}× ${it.n}${it.d ? ` (${it.d.en || it.d})` : ''}${l.spice ? ` · ${MSG[l.spice]}` : ''} — ${money(it.p * l.qty)}`;
     });
     const note = $('#onote').value.trim();
     remember($('#oname').value.trim());
@@ -493,7 +494,8 @@
     if (el.matches('[data-book-sunday]')) {
       const n = now();
       let d = n.date;
-      while (weekday(d) !== 0 || (d === n.date && n.mins + 30 > toMin(R.roast.until))) d = addDays(d, 1);
+      const first = Math.max(OPEN, Math.ceil((n.mins + 30) / 30) * 30); // erste Uhrzeit, die heute noch wählbar ist
+      while (weekday(d) !== 0 || (d === n.date && first >= toMin(R.roast.until))) d = addDays(d, 1);
       $('#bdate').value = d;
       $('#btime').value = '';
       fillTimes();
