@@ -73,12 +73,18 @@ window.RESTAURANT = {
     quote: { text: '… probably the best Indian food in N Cyprus.', by: 'Huw P.' }
   },
 
+  /*
+    Essensbilder: seit 28.12.2026 mit Higgsfield erzeugte Beispielbilder im hellen Studio-Stil (Kati: die eigenen
+    Handyfotos gefielen ihr nicht; von ihr am 28.12.2026 so freigegeben). Sie zeigen Gerichte der Karte, sind aber
+    keine Fotos aus Herrn Khans Küche. Vorlagen in fotos/higgsfield/. Die früheren echten Fotos liegen weiter in
+    bilder/ (curry-1, curry-2, reis, brot). Die Raumbilder sind echt.
+  */
   images: {
-    hero: { src: 'bilder/curry-1.webp', alt: 'Chicken curry in a steel bowl, seen from above' },
+    hero: { src: 'bilder/essen-tikka-masala.webp', alt: 'Chicken tikka masala with pilau rice and flatbread' },
     plates: [
-      { src: 'bilder/curry-2.webp', alt: 'Chicken curry with ginger, onion and fresh coriander' },
-      { src: 'bilder/reis.webp', alt: 'Rice with peas and carrot in a steel bowl' },
-      { src: 'bilder/brot.webp', alt: 'Freshly baked flatbread' }
+      { src: 'bilder/essen-vorspeisen.webp', alt: 'Mixed starter with onion bhajis, a samosa and pakoras' },
+      { src: 'bilder/essen-biryani.webp', alt: 'Chicken biryani with a small bowl of curry sauce' },
+      { src: 'bilder/essen-tandoori.webp', alt: 'Tandoori chicken on a sizzler platter with rice' }
     ],
     rooms: [
       { src: 'bilder/raum-saal.webp', alt: 'Dining room with dark wooden beams, yellow lamps and tables by the garden windows', w: 720, h: 960 },
