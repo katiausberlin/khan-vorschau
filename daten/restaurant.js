@@ -83,26 +83,26 @@ window.RESTAURANT = {
     Satz zu Reis und Brot (images.included).
   */
   images: {
-    hero: { src: 'bilder/essen-curry-nah.webp', alt: 'Chicken tikka masala, close-up' },
-    included: { src: 'bilder/essen-curry-reis-brot.webp', alt: 'Chicken tikka masala with pilau rice and flatbread' },
+    hero: { src: 'bilder/essen-curry-nah.webp?v=3e7b5608', alt: 'Chicken tikka masala, close-up' },
+    included: { src: 'bilder/essen-curry-reis-brot.webp?v=3e7b5608', alt: 'Chicken tikka masala with pilau rice and flatbread' },
     plates: [
-      { src: 'bilder/essen-vorspeisen.webp', alt: 'Mixed starter with onion bhajis, a samosa and pakoras' },
-      { src: 'bilder/essen-biryani.webp', alt: 'Chicken biryani with a small bowl of curry sauce' },
-      { src: 'bilder/essen-tandoori.webp', alt: 'Tandoori chicken on a sizzler platter with rice' }
+      { src: 'bilder/essen-vorspeisen.webp?v=3e7b5608', alt: 'Mixed starter with onion bhajis, a samosa and pakoras' },
+      { src: 'bilder/essen-biryani.webp?v=3e7b5608', alt: 'Chicken biryani with a small bowl of curry sauce' },
+      { src: 'bilder/essen-tandoori.webp?v=3e7b5608', alt: 'Tandoori chicken on a sizzler platter with rice' }
     ],
     rooms: [ // die zwei Fotos neben „Über Khan“
-      { src: 'bilder/raum-boegen-saal.webp', alt: 'Dining hall with arches, dark wooden beams and laid tables', w: 900, h: 1200 },
-      { src: 'bilder/raum-tafel.webp', alt: 'Laid table with candle and napkin holder next to a white arch', w: 900, h: 1200 }
+      { src: 'bilder/raum-boegen-saal.webp?v=3e7b5608', alt: 'Dining hall with arches, dark wooden beams and laid tables', w: 900, h: 1200 },
+      { src: 'bilder/raum-tafel.webp?v=3e7b5608', alt: 'Laid table with candle and napkin holder next to a white arch', w: 900, h: 1200 }
     ],
     /* Raumfotos von Kati (29.12.2026, Originale in fotos/), verteilt auf die Abschnitte der Seite.
        pos = welcher Teil des Fotos zu sehen ist (waagerecht, senkrecht). Beim Bar-Foto ist der Gast weggeschnitten. */
     photos: {
-      reviews: { src: 'bilder/raum-gedeckt.webp', pos: '50% 68%', alt: { en: 'Laid table by the garden windows', tr: 'Bahçe penceresinin yanında hazır sofra', de: 'Gedeckter Tisch am Fenster zum Garten' } },
-      roast: { src: 'bilder/raum-fenster.webp', pos: '55% 60%', alt: { en: 'Tables by the garden windows', tr: 'Bahçe penceresinin yanındaki masalar', de: 'Tische am Fenster zum Garten' } },
-      visit: { src: 'bilder/raum-bar.webp', pos: '50% 44%', alt: { en: 'The bar with its wooden ceiling', tr: 'Ahşap tavanlı bar', de: 'Die Bar mit Holzdecke' } },
+      reviews: { src: 'bilder/raum-gedeckt.webp?v=3e7b5608', pos: '50% 68%', alt: { en: 'Laid table by the garden windows', tr: 'Bahçe penceresinin yanında hazır sofra', de: 'Gedeckter Tisch am Fenster zum Garten' } },
+      roast: { src: 'bilder/raum-fenster.webp?v=3e7b5608', pos: '55% 60%', alt: { en: 'Tables by the garden windows', tr: 'Bahçe penceresinin yanındaki masalar', de: 'Tische am Fenster zum Garten' } },
+      visit: { src: 'bilder/raum-bar.webp?v=3e7b5608', pos: '50% 44%', alt: { en: 'The bar with its wooden ceiling', tr: 'Ahşap tavanlı bar', de: 'Die Bar mit Holzdecke' } },
       menu: [ // Bildstreifen in der Speisekarte; before = Kategorie, vor der das Foto steht
-        { before: 'beef', src: 'bilder/raum-kamin.webp', pos: '50% 86%', alt: { en: 'The fireplace with sofas', tr: 'Koltuklu şömine', de: 'Der Kamin mit Sitzecke' } },
-        { before: 'european', src: 'bilder/raum-bogengang.webp', pos: '50% 100%', alt: { en: 'Passage with arches and laid tables', tr: 'Kemerli geçit ve hazır masalar', de: 'Gang mit Bögen und gedeckten Tischen' } }
+        { before: 'beef', src: 'bilder/raum-kamin.webp?v=3e7b5608', pos: '50% 86%', alt: { en: 'The fireplace with sofas', tr: 'Koltuklu şömine', de: 'Der Kamin mit Sitzecke' } },
+        { before: 'european', src: 'bilder/raum-bogengang.webp?v=3e7b5608', pos: '50% 100%', alt: { en: 'Passage with arches and laid tables', tr: 'Kemerli geçit ve hazır masalar', de: 'Gang mit Bögen und gedeckten Tischen' } }
       ]
     }
   },
