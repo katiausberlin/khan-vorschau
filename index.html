@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="bilder/essen-tikka-masala.webp" fetchpriority="high">
+<link rel="preload" as="image" href="bilder/essen-curry-schale.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,6 +115,7 @@
       <h2 data-i18n="rev.h2">What our guests <em>say.</em></h2>
       <p class="num"><strong data-rating-value></strong><span><span class="stars" data-stars aria-hidden="true"></span><span data-rating-count></span></span></p>
       <a class="btn ghost" data-rating-link target="_blank" rel="noopener"><span data-i18n="rev.all">Read all reviews on Google</span></a>
+      <figure class="ph ph-reviews" data-photo="reviews"><img alt="" loading="lazy" width="900" height="1200"></figure>
     </div>
     <div>
       <ul class="praise" data-praise></ul>
@@ -132,11 +133,16 @@
         <h2 data-i18n="menu.h2">Pick your dishes, <em>send the order.</em></h2>
         <p data-i18n="menu.p"></p>
         <p class="when"><svg class="i" aria-hidden="true"><use href="#clock"/></svg><span data-i18n="order.hours"></span></p>
-        <p class="when" data-included-row><svg class="i" aria-hidden="true"><use href="#fork"/></svg><span data-included></span></p>
       </div>
       <nav class="cats" aria-label="Menu categories" data-cats></nav>
     </div>
-    <div class="rows" data-menu></div>
+    <div class="rows">
+      <div class="incl-card" data-included-row>
+        <img data-img="included" alt="" width="480" height="450" loading="lazy">
+        <p data-included></p>
+      </div>
+      <div data-menu></div>
+    </div>
   </div>
 </section>
 
@@ -150,6 +156,7 @@
       <a class="btn" href="#book" data-book-sunday><span data-i18n="roast.cta">Book for Sunday</span> <span class="arr"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></a>
     </div>
     <div class="card" data-roast></div>
+    <figure class="ph ph-roast" data-photo="roast"><img alt="" loading="lazy" width="900" height="1200"></figure>
   </div>
 </section>
 
@@ -170,6 +177,8 @@
       </div>
       <div class="map"><iframe data-map title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
+    <div class="bookcol">
+    <figure class="ph ph-visit" data-photo="visit"><img alt="" loading="lazy" width="900" height="1200"></figure>
     <form class="book" id="book" novalidate>
       <p class="over" data-i18n="book.over">Reservations</p>
       <h3 data-i18n="book.h3">Book a table on WhatsApp</h3>
@@ -187,6 +196,7 @@
         <p class="hint" data-i18n="book.hint">We confirm your table in the chat.</p>
       </div>
     </form>
+    </div>
   </div>
 </section>
 </main>

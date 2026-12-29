@@ -72,7 +72,7 @@ h1{font-size:clamp(44px,12vw,104px);line-height:1;margin-top:20px}
 .facts .dot{width:9px;height:9px;border-radius:50%;background:#8d8378;box-shadow:0 0 0 4px rgba(141,131,120,.25)}
 .facts .dot.on{background:#16884a;box-shadow:0 0 0 4px rgba(22,136,74,.22)}
 .facts svg{width:16px;height:16px;fill:var(--star);stroke:none}
-.stage{position:relative;isolation:isolate;margin:38px -24vw 0 auto;width:min(112vw,560px)}
+.stage{position:relative;isolation:isolate;margin:38px max(-24vw,-100px) 0 auto;width:min(112vw,560px)} /* höchstens 100 px über den rechten Rand, sonst wird das Gericht auf breiten Handys und Tablets angeschnitten */
 .plate{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--alt);box-shadow:0 0 0 10px var(--card),var(--shadow)}
 .plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
 .stage::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1.5px dashed var(--red);pointer-events:none}
@@ -116,6 +116,9 @@ h1{font-size:clamp(44px,12vw,104px);line-height:1;margin-top:20px}
 .cats a{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);color:var(--text);font-size:15px;font-weight:600;white-space:nowrap;transition:color .2s ease,background .2s ease}
 .cats a[aria-current="true"]{background:var(--text);color:var(--bg);box-shadow:none}
 .rows{margin-top:10px}
+.incl-card{display:flex;align-items:center;gap:14px;margin-top:26px;padding:8px 18px 8px 8px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 10px 24px rgba(70,45,10,.08)} /* Bild mit Curry, Reis und Brot neben dem Satz, dass beides inklusive ist */
+.incl-card img{flex:none;width:116px;height:auto;border-radius:12px}
+.incl-card p{font-weight:600;font-size:15.5px;line-height:1.45}
 .sec{padding-top:44px}
 .sec-h .kick{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--kick)}
 .sec-h h3{font-size:clamp(30px,5vw,40px);line-height:1.1;margin-top:6px}
@@ -275,6 +278,9 @@ dialog::backdrop{background:rgba(40,25,10,.5);backdrop-filter:blur(4px)}
   .side{display:block;position:sticky;top:100px}
   .cats{position:static;flex-wrap:wrap;margin-top:28px;padding:0;background:none;border:0}
   .rows{margin-top:0}
+  .incl-card{margin:0 0 44px;gap:22px;padding:10px 28px 10px 10px}
+  .incl-card img{width:150px}
+  .incl-card p{font-size:17px}
   .sec:first-child{padding-top:0}
   .item{padding:13px 0}
   .book{padding:30px}
@@ -342,3 +348,28 @@ dialog::backdrop{background:rgba(40,25,10,.5);backdrop-filter:blur(4px)}
 .quote figcaption{margin-top:10px;font-size:14.5px;color:#4a3d30}
 .voices .note{margin-top:14px}
 @media (min-width:720px){ .voices .grid{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start} }
+
+/* ---------- Raumfotos in den Abschnitten (29.12.2026) ---------- */
+.ph{margin:0;border-radius:var(--r);overflow:hidden;background:var(--alt);box-shadow:0 14px 30px rgba(70,45,10,.18);aspect-ratio:4/3}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph-reviews{margin-top:28px}
+.bookcol{display:grid;gap:24px;align-content:start;min-width:0}
+.strip{margin-top:44px}
+@media (min-width:720px){
+  .ph-reviews{aspect-ratio:16/11}
+  .ph-roast{grid-column:1/-1;aspect-ratio:16/9}
+  .ph-visit{aspect-ratio:16/10}
+  .strip{aspect-ratio:21/10}
+}
+@media (min-width:960px){
+  /* die Karte unter der Anschrift füllt die Höhe bis zum Ende des Formulars */
+  .visit .grid{align-items:stretch}
+  .visit .grid>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+  .visit .hours,.visit .map{align-self:stretch}
+  .visit .map{flex:1;aspect-ratio:auto;min-height:360px}
+}
+@media (min-width:1000px){
+  .roast .grid{grid-template-columns:1.05fr .95fr .8fr;gap:40px}
+  .ph-roast{grid-column:auto;aspect-ratio:auto;align-self:stretch;position:relative;min-height:420px}
+  .ph-roast img{position:absolute;inset:0}
+}

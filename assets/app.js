@@ -214,8 +214,20 @@
     const hero = $('[data-img="hero"]');
     if (!hero.getAttribute('src')) hero.src = R.images.hero.src;
     hero.alt = R.images.hero.alt;
+    const inc = $('[data-img="included"]'); // Bild neben dem Satz zu Reis und Brot in der Speisekarte
+    if (inc && R.images.included) { inc.src = R.images.included.src; inc.alt = R.images.included.alt; } else if (inc) inc.remove();
     $('[data-plates]').innerHTML = R.images.plates.map(p => `<li><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="900" height="900"></li>`).join('');
     $('[data-rooms]').innerHTML = R.images.rooms.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="${p.w}" height="${p.h}"></figure>`).join('');
+    const photos = R.images.photos || {}; // Raumfotos in den Abschnitten
+    $$('[data-photo]').forEach(fig => {
+      const p = photos[fig.dataset.photo];
+      fig.hidden = !p;
+      if (!p) return;
+      const img = fig.querySelector('img');
+      img.src = p.src;
+      img.alt = L(p.alt);
+      img.style.objectPosition = p.pos || '';
+    });
     $('[data-about]').innerHTML = L(R.about).map(p => `<p>${esc(p)}</p>`).join('');
 
     const open = now().mins >= OPEN;
@@ -269,7 +281,9 @@
   let spyObserver;
   function paintMenu() {
     $('[data-cats]').innerHTML = R.menu.map(s => `<a href="#m-${s.id}">${esc(L(s.label))}</a>`).join('');
-    $('[data-menu]').innerHTML = R.menu.map(s => `
+    const strips = (R.images.photos && R.images.photos.menu) || []; // Raumfotos zwischen den Kategorien
+    const strip = id => strips.filter(p => p.before === id).map(p => `<figure class="ph strip"><img src="${esc(p.src)}" alt="${esc(L(p.alt))}" loading="lazy" width="900" height="1200" style="object-position:${esc(p.pos || '50% 50%')}"></figure>`).join('');
+    $('[data-menu]').innerHTML = R.menu.map(s => strip(s.id) + `
       <div class="sec" id="m-${s.id}">
         <header class="sec-h"><p class="kick">${esc(L(s.kicker) || '')}</p><h3>${esc(L(s.label))}</h3></header>
         ${s.groups.map(g => `${g.title ? `<h4 class="grp-h">${esc(L(g.title))}</h4>` : ''}
