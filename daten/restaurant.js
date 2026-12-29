@@ -83,7 +83,7 @@ window.RESTAURANT = {
     Satz zu Reis und Brot (images.included).
   */
   images: {
-    hero: { src: 'bilder/essen-curry-schale.webp', alt: 'Chicken tikka masala in a steel bowl' },
+    hero: { src: 'bilder/essen-curry-nah.webp', alt: 'Chicken tikka masala, close-up' },
     included: { src: 'bilder/essen-curry-reis-brot.webp', alt: 'Chicken tikka masala with pilau rice and flatbread' },
     plates: [
       { src: 'bilder/essen-vorspeisen.webp', alt: 'Mixed starter with onion bhajis, a samosa and pakoras' },
@@ -101,8 +101,8 @@ window.RESTAURANT = {
       roast: { src: 'bilder/raum-fenster.webp', pos: '55% 60%', alt: { en: 'Tables by the garden windows', tr: 'Bahçe penceresinin yanındaki masalar', de: 'Tische am Fenster zum Garten' } },
       visit: { src: 'bilder/raum-bar.webp', pos: '50% 44%', alt: { en: 'The bar with its wooden ceiling', tr: 'Ahşap tavanlı bar', de: 'Die Bar mit Holzdecke' } },
       menu: [ // Bildstreifen in der Speisekarte; before = Kategorie, vor der das Foto steht
-        { before: 'beef', src: 'bilder/raum-kamin.webp', pos: '50% 68%', alt: { en: 'The fireplace with sofas', tr: 'Koltuklu şömine', de: 'Der Kamin mit Sitzecke' } },
-        { before: 'european', src: 'bilder/raum-bogengang.webp', pos: '50% 55%', alt: { en: 'Passage with arches and laid tables', tr: 'Kemerli geçit ve hazır masalar', de: 'Gang mit Bögen und gedeckten Tischen' } }
+        { before: 'beef', src: 'bilder/raum-kamin.webp', pos: '50% 86%', alt: { en: 'The fireplace with sofas', tr: 'Koltuklu şömine', de: 'Der Kamin mit Sitzecke' } },
+        { before: 'european', src: 'bilder/raum-bogengang.webp', pos: '50% 100%', alt: { en: 'Passage with arches and laid tables', tr: 'Kemerli geçit ve hazır masalar', de: 'Gang mit Bögen und gedeckten Tischen' } }
       ]
     }
   },

@@ -354,7 +354,7 @@ dialog::backdrop{background:rgba(40,25,10,.5);backdrop-filter:blur(4px)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
 .ph-reviews{margin-top:28px}
 .bookcol{display:grid;gap:24px;align-content:start;min-width:0}
-.strip{margin-top:44px}
+.strip{margin-top:44px;aspect-ratio:8/5}
 @media (min-width:720px){
   .ph-reviews{aspect-ratio:16/11}
   .ph-roast{grid-column:1/-1;aspect-ratio:16/9}
